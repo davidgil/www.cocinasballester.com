@@ -1,0 +1,179 @@
+/* Ballester Cocina & Baño — colores sacados de la lona de la tienda */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-latin.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+:root {
+  --yellow: #fdf100;
+  --red: #cb2e27;
+  --navy: #273260;
+  --display: "Oswald", "Arial Narrow", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--navy);
+  background: #fff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+}
+.btn-outline:hover {
+  color: #fff;
+}
+
+/* Cabecera */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+}
+.header img {
+  height: 36px;
+  width: auto;
+}
+.header .btn {
+  padding: 8px 16px;
+}
+
+/* Portada */
+.hero {
+  background: var(--yellow);
+  padding-block: clamp(48px, 8vw, 96px);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: center;
+  gap: 48px;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+}
+.hero h1 span {
+  color: var(--red);
+}
+.hero p {
+  margin-top: 20px;
+  max-width: 38ch;
+  font-size: 1.25rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Qué hacemos */
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding-block: clamp(56px, 8vw, 96px);
+}
+.services h2 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+}
+.services h2::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 20px;
+  background: var(--navy);
+}
+.services div:last-child h2::before {
+  background: var(--red);
+}
+
+/* Contacto */
+.contact {
+  background: var(--navy);
+  color: #fff;
+  padding-block: 56px;
+}
+.contact h2 {
+  font-size: 1.75rem;
+  color: var(--yellow);
+  margin-bottom: 16px;
+}
+.contact address {
+  font-style: normal;
+  line-height: 1.9;
+}
+.contact a {
+  color: #fff;
+  font-weight: 600;
+}
+.contact a:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 760px) {
+  .hero .wrap,
+  .services {
+    grid-template-columns: 1fr;
+  }
+  .hero-mark {
+    order: -1;
+    width: 160px;
+  }
+}
